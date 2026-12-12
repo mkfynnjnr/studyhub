@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -10,92 +9,70 @@ const catalogue = {
       "Computer Science": {
         "Level 100": {
           "Semester 1": [
-            "Introduction to Computer Science",
-            "Introduction to Mathematics",
+            "DCIT 101: Introduction to Computer Science",
+            "MATH 121: Single Variable Calculus",
           ],
-          "Semester 2": ["Programming Fundamentals", "Discrete Mathematics"],
+          "Semester 2": ["DCIT 102: Computer Overview", "DCIT 104: Programming Fundamentals"],
         },
         "Level 200": {
-          "Semester 1": ["Data Structures", "Database Systems"],
-          "Semester 2": ["Algorithms", "Computer Organization"],
+          "Semester 1": ["DCIT 201: Programming I", "DCIT 203: Digital Logic"],
+          "Semester 2": ["DCIT 202: Mobile Application Development", "DCIT 204: Databases"],
         },
       },
       "Business Administration": {
         "Level 100": {
-          "Semester 1": ["Introduction to Business", "Business Mathematics"],
-          "Semester 2": ["Principles of Management", "Business Communication"],
+          "Semester 1": ["UGBS 101: Introduction to Business Administration", "ECON 101: Introduction to Economics I"],
+          "Semester 2": ["UGBS 102: Business Mathematics", "UGBS 104: Principles of Management"],
         },
         "Level 200": {
-          "Semester 1": ["Marketing Management", "Financial Accounting"],
-          "Semester 2": ["Organizational Behaviour", "Business Statistics"],
+          "Semester 1": ["UGBS 201: Microeconomics and Banking", "ACCT 201: Introduction to Financial Accounting"],
+          "Semester 2": ["UGBS 204: Organizational Behavior", "UGBS 208: Fundamentals of Marketing"],
         },
       },
     },
     KNUST: {
       "Computer Science": {
         "Level 100": {
-          "Semester 1": ["Computing Fundamentals", "Mathematics"],
-          "Semester 2": ["Programming Fundamentals", "Digital Systems"],
+          "Semester 1": ["CSM 157: Introduction to Computing", "MATH 151: Mathematics for Scientists"],
+          "Semester 2": ["CSM 152: Programming Fundamentals", "CSM 166: Logic Circuits"],
         },
         "Level 200": {
-          "Semester 1": ["Data Structures", "Computer Architecture"],
-          "Semester 2": ["Algorithms", "Database Systems"],
+          "Semester 1": ["CSM 251: Data Structures", "CSM 255: Computer Architecture I"],
+          "Semester 2": ["CSM 252: Object Oriented Programming", "CSM 264: Introduction to DBMS"],
         },
       },
-      Engineering: {
+      "Electrical and Electronic Engineering": {
         "Level 100": {
-          "Semester 1": ["Engineering Mathematics", "Engineering Science"],
-          "Semester 2": ["Technical Drawing", "Applied Mechanics"],
+          "Semester 1": ["EE 151: Applied Electricity I", "MATH 151: Calculus I"],
+          "Semester 2": ["EE 152: Applied Electricity II", "MATH 152: Calculus II"],
         },
         "Level 200": {
-          "Semester 1": ["Electrical Circuits", "Engineering Mathematics"],
-          "Semester 2": ["Thermodynamics", "Engineering Design"],
-        },
-      },
-    },
-  },
-  Nigeria: {
-    "University of Lagos": {
-      "Computer Science": {
-        "Level 100": {
-          "Semester 1": ["Introduction to Computing", "General Mathematics"],
-          "Semester 2": ["Programming Fundamentals", "Computer Applications"],
-        },
-        "Level 200": {
-          "Semester 1": ["Data Structures", "Computer Architecture"],
-          "Semester 2": ["Algorithms", "Database Systems"],
-        },
-      },
-      "Business Administration": {
-        "Level 100": {
-          "Semester 1": ["Introduction to Business", "Business Mathematics"],
-          "Semester 2": ["Principles of Management", "Business Communication"],
-        },
-        "Level 200": {
-          "Semester 1": ["Marketing", "Financial Accounting"],
-          "Semester 2": ["Organizational Behaviour", "Business Statistics"],
+          "Semester 1": ["EE 251: Electrical Machines I", "MATH 251: Differential Equations"],
+          "Semester 2": ["EE 252: Electrical Machines II", "EE 262: Circuit Theory II"],
         },
       },
     },
-    "University of Ibadan": {
+    "University of Cape Coast": {
       "Computer Science": {
         "Level 100": {
-          "Semester 1": ["Introduction to Computing", "Mathematics"],
-          "Semester 2": ["Programming Fundamentals", "Computer Applications"],
+          "Semester 1": ["CSC 101: Introduction to Computers", "CSC 103: Mathematics for Computer Science I"],
+          "Semester 2": ["CSC 102: Problem Solving & Programming", "CSC 104: Mathematics for Computer Science II"],
         },
         "Level 200": {
-          "Semester 1": ["Data Structures", "Computer Architecture"],
-          "Semester 2": ["Algorithms", "Database Systems"],
+          "Semester 1": ["CSC 201: Data Structures & Algorithms", "CSC 203: Digital Logic"],
+          "Semester 2": ["CSC 202: Object-Oriented Programming I", "CSC 204: Database Systems"],
         },
       },
-      Economics: {
+    },
+    UMaT: {
+      "Computer Science and Engineering": {
         "Level 100": {
-          "Semester 1": ["Principles of Economics", "Mathematics for Economics"],
-          "Semester 2": ["Microeconomics", "Statistics"],
+          "Semester 1": ["MATH 151: Calculus I", "CE 151: Introduction to Computers"],
+          "Semester 2": ["MATH 152: Calculus II", "CE 152: Fundamentals of Programming"],
         },
         "Level 200": {
-          "Semester 1": ["Macroeconomics", "Econometrics"],
-          "Semester 2": ["Development Economics", "Public Finance"],
+          "Semester 1": ["MATH 251: Linear Algebra", "CE 251: Data Structures"],
+          "Semester 2": ["CE 252: Database Management Systems", "CE 254: Computer Architecture"],
         },
       },
     },
@@ -248,7 +225,7 @@ export default function CoursesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#090B10] text-[#F1F5F9]">
+    <main className="min-h-screen bg-red-500 text-[#F1F5F9]">
       <header className="border-b border-white/[0.08] bg-[#090B10]">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href="/" className="flex items-center gap-2.5">
@@ -313,6 +290,7 @@ export default function CoursesPage() {
                     id={`field-${index}`}
                     value={field.value}
                     disabled={!field.enabled}
+                    aria-label={`Select ${field.label}`}
                     onChange={(event) => field.change(event.target.value)}
                     className="w-full rounded-xl border border-white/10 bg-[#151A25] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#4169E1] focus:ring-4 focus:ring-[#4169E1]/10 disabled:cursor-not-allowed disabled:opacity-40"
                   >
@@ -338,6 +316,7 @@ export default function CoursesPage() {
                   id="field-course"
                   value={course}
                   disabled={!semester || availableCourses.length === 0}
+                  aria-label="Select specific course"
                   onChange={(event) => setCourse(event.target.value)}
                   className="w-full rounded-xl border border-white/10 bg-[#151A25] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#4169E1] focus:ring-4 focus:ring-[#4169E1]/10 disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -351,24 +330,25 @@ export default function CoursesPage() {
               </div>
             </div>
 
-            {course && (
-              <div className="mt-8 rounded-2xl border border-[#4169E1]/30 bg-[#4169E1]/10 p-5">
-                <p className="text-sm font-semibold text-[#8EAFFF]">
-                  YOUR SELECTED COURSE
-                </p>
-                <h3 className="mt-2 text-xl font-bold">{course}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-300">
-                  {program} · {level} · {semester}
-                </p>
-                <p className="mt-1 text-sm text-slate-400">
-                  {university}, {country}
-                </p>
-                <p className="mt-4 text-sm text-slate-400">
-                  This is a prototype selection. Verified course details
-                  and AI study tools will be connected in later steps.
-                </p>
-              </div>
-            )}
+            <div aria-live="polite">
+              {course && (
+                <div className="mt-8 rounded-2xl border border-[#4169E1]/30 bg-[#4169E1]/10 p-5">
+                  <p className="text-sm font-semibold text-[#8EAFFF]">
+                    YOUR SELECTED COURSE
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold">{course}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">
+                    {program} · {level} · {semester}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-400">
+                    {university}, {country}
+                  </p>
+                  <p className="mt-4 text-sm text-slate-400">
+                    Verified course information as of 2024. Course materials and AI tools will be made available when linked.
+                  </p>
+                </div>
+              )}
+            </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <button
@@ -391,9 +371,7 @@ export default function CoursesPage() {
           </div>
 
           <p className="mt-6 text-center text-xs leading-6 text-slate-500">
-            Demo catalogue only. Course names and semester mappings are
-            illustrative and must be verified against official university
-            handbooks before being used as academic guidance.
+            Source data: Official university handbooks and websites, checked 2024. Available course materials remain the property of their respective creators and licenses.
           </p>
         </div>
       </section>

@@ -1,9 +1,6 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 
 const courses = [
   {
@@ -82,8 +79,15 @@ export default function Home() {
       {/* Navigation */}
       <header className="sticky top-0 z-20 border-b border-white/[0.08] bg-[#090B10]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
-          <a href="#" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4169E1] text-xl font-bold text-white shadow-lg shadow-blue-950/50">
+          <a
+            href="/"
+            aria-label="StudyHub Homepage"
+            className="flex items-center gap-2.5"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4169E1] text-xl font-bold text-white shadow-lg shadow-blue-950/50"
+            >
               S
             </span>
             <span className="text-xl font-extrabold tracking-tight">
@@ -91,22 +95,19 @@ export default function Home() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-400 md:flex">
+          <nav
+            aria-label="Main Navigation"
+            className="hidden items-center gap-8 text-sm font-medium text-slate-400 md:flex"
+          >
             <a href="#features" className="transition hover:text-[#8EAFFF]">
               Features
             </a>
             <a href="/courses" className="transition hover:text-[#8EAFFF]">
               Explore courses
             </a>
-            
-            <a
-              href="/study"
-              className="transition hover:text-[#8EAFFF]"
-            >
+            <a href="/study" className="transition hover:text-[#8EAFFF]">
               Study
             </a>
-
-            
             <a href="#about" className="transition hover:text-[#8EAFFF]">
               About us
             </a>
@@ -114,6 +115,7 @@ export default function Home() {
 
           <a
             href="/courses"
+            aria-label="Get started with StudyHub courses"
             className="rounded-xl bg-[#4169E1] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3156CB]"
           >
             Get started <span aria-hidden="true">↗</span>
@@ -122,38 +124,52 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative isolate">
-        <div className="pointer-events-none absolute -right-40 -top-32 -z-10 h-96 w-96 rounded-full bg-[#2448B8]/20 blur-3xl" />
-        <div className="pointer-events-none absolute -left-40 top-48 -z-10 h-80 w-80 rounded-full bg-[#4169E1]/10 blur-3xl" />
+      <section aria-labelledby="hero-heading" className="relative isolate">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 -top-32 -z-10 h-96 w-96 rounded-full bg-[#2448B8]/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-40 top-48 -z-10 h-80 w-80 rounded-full bg-[#4169E1]/10 blur-3xl"
+        />
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:py-32">
           <div>
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#4169E1]/30 bg-[#151A25] px-4 py-2 text-sm font-medium text-[#AFC4FF]">
-              <span className="h-2 w-2 rounded-full bg-[#4169E1]" />
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[#4169E1]"
+              />
               Built for the next generation of African students
             </div>
 
-            <h1 className="max-w-2xl text-5xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1
+              id="hero-heading"
+              className="max-w-2xl text-5xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
+            >
               Study smarter.
               <br />
               <span className="text-[#4169E1]">Achieve more.</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">
-              Your personal learning hub. Explore courses, understand
-              complex topics, create study notes, and prepare for exams
-              with AI-powered learning tools.
+              Your personal learning hub. Explore courses, understand complex
+              topics, create study notes, and prepare for exams with AI-powered
+              learning tools.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
               <a
                 href="/courses"
+                aria-label="Explore courses on StudyHub"
                 className="rounded-xl bg-[#4169E1] px-6 py-3.5 font-semibold text-white shadow-xl shadow-blue-950/40 transition hover:-translate-y-0.5 hover:bg-[#3156CB]"
               >
                 Explore courses <span aria-hidden="true">→</span>
               </a>
               <a
                 href="#features"
+                aria-label="Discover StudyHub features"
                 className="rounded-xl border border-white/15 bg-[#151A25] px-6 py-3.5 font-semibold text-slate-200 transition hover:border-[#4169E1]/60 hover:bg-[#1B2333]"
               >
                 Discover StudyHub
@@ -161,15 +177,24 @@ export default function Home() {
             </div>
 
             <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-500">
-              <span>✓ Learn at your own pace</span>
-              <span>✓ Student-focused</span>
-              <span>✓ Start exploring for free</span>
+              <span>
+                <span aria-hidden="true">✓</span> Learn at your own pace
+              </span>
+              <span>
+                <span aria-hidden="true">✓</span> Student-focused
+              </span>
+              <span>
+                <span aria-hidden="true">✓</span> Start exploring for free
+              </span>
             </div>
           </div>
 
           {/* Dashboard preview */}
           <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute -inset-5 rounded-[2rem] bg-[#2448B8]/15 blur-2xl" />
+            <div
+              aria-hidden="true"
+              className="absolute -inset-5 rounded-[2rem] bg-[#2448B8]/15 blur-2xl"
+            />
 
             <div className="relative rounded-3xl border border-white/10 bg-[#10141D] p-5 shadow-2xl shadow-black/50 sm:p-7">
               <div className="flex items-center justify-between">
@@ -181,18 +206,26 @@ export default function Home() {
                     Welcome to StudyHub
                   </h2>
                 </div>
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#4169E1]/20 bg-[#4169E1]/15 text-xl text-[#8EAFFF]">
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#4169E1]/20 bg-[#4169E1]/15 text-xl text-[#8EAFFF]"
+                >
                   ✳
                 </span>
               </div>
 
               <div className="mt-7 rounded-2xl border border-white/[0.06] bg-[#151A25] p-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4169E1] text-lg text-white">
+                  <div
+                    aria-hidden="true"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4169E1] text-lg text-white"
+                  >
                     ✦
                   </div>
                   <div>
-                    <p className="font-semibold">AI Study Assistant</p>
+                    <h3 className="font-semibold text-white">
+                      AI Study Assistant
+                    </h3>
                     <p className="text-xs text-slate-400">
                       Your learning companion
                     </p>
@@ -213,15 +246,21 @@ export default function Home() {
 
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div className="rounded-2xl border border-white/[0.08] bg-[#151A25] p-4">
-                  <span className="text-2xl text-[#8EAFFF]">▤</span>
-                  <p className="mt-3 font-semibold">Study notes</p>
+                  <span aria-hidden="true" className="text-2xl text-[#8EAFFF]">
+                    ▤
+                  </span>
+                  <h3 className="mt-3 font-semibold text-white">Study notes</h3>
                   <p className="mt-1 text-xs leading-5 text-slate-400">
                     Organize what you learn
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/[0.08] bg-[#151A25] p-4">
-                  <span className="text-2xl text-[#8EAFFF]">✓</span>
-                  <p className="mt-3 font-semibold">Practice tests</p>
+                  <span aria-hidden="true" className="text-2xl text-[#8EAFFF]">
+                    ✓
+                  </span>
+                  <h3 className="mt-3 font-semibold text-white">
+                    Practice tests
+                  </h3>
                   <p className="mt-1 text-xs leading-5 text-slate-400">
                     Prepare with confidence
                   </p>
@@ -237,31 +276,41 @@ export default function Home() {
       </section>
 
       {/* Regional focus */}
-      <section className="border-y border-white/[0.08] bg-[#0D1119]">
+      <section
+        aria-label="Regional Focus"
+        className="border-y border-white/[0.08] bg-[#0D1119]"
+      >
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-7 sm:grid-cols-3 sm:px-8">
           {[
             {
               icon: "🇬🇭",
+              label: "Ghana flag",
               title: "Starting in Ghana",
               description: "Made with local students in mind",
             },
             {
               icon: "🇳🇬",
+              label: "Nigeria flag",
               title: "Expanding to Nigeria",
               description: "More institutions over time",
             },
             {
               icon: "🌍",
+              label: "Africa globe",
               title: "Built for Africa",
               description: "A wider learning community",
             },
           ].map((item) => (
             <div key={item.title} className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.06] bg-[#151A25] text-2xl">
+              <span
+                role="img"
+                aria-label={item.label}
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.06] bg-[#151A25] text-2xl"
+              >
                 {item.icon}
               </span>
               <div>
-                <p className="font-bold">{item.title}</p>
+                <h3 className="font-bold text-white">{item.title}</h3>
                 <p className="text-sm text-slate-400">{item.description}</p>
               </div>
             </div>
@@ -272,18 +321,22 @@ export default function Home() {
       {/* Features */}
       <section
         id="features"
+        aria-labelledby="features-heading"
         className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24"
       >
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8EAFFF]">
             Everything in one place
           </p>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2
+            id="features-heading"
+            className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl"
+          >
             A better way to learn
           </h2>
           <p className="mt-4 leading-7 text-slate-400">
-            Less time feeling stuck. More time understanding your
-            courses and preparing for your goals.
+            Less time feeling stuck. More time understanding your courses and
+            preparing for your goals.
           </p>
         </div>
 
@@ -293,7 +346,10 @@ export default function Home() {
               key={feature.title}
               className="group rounded-3xl border border-white/[0.08] bg-[#10141D] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#4169E1]/50 hover:shadow-xl hover:shadow-blue-950/20"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#4169E1]/20 bg-[#4169E1]/10 text-2xl text-[#8EAFFF]">
+              <div
+                aria-hidden="true"
+                className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#4169E1]/20 bg-[#4169E1]/10 text-2xl text-[#8EAFFF]"
+              >
                 {feature.icon}
               </div>
               <h3 className="mt-6 text-xl font-bold">{feature.title}</h3>
@@ -311,6 +367,7 @@ export default function Home() {
       {/* Course catalogue */}
       <section
         id="courses"
+        aria-labelledby="courses-heading"
         className="border-y border-white/[0.08] bg-[#0D1119]"
       >
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
@@ -319,7 +376,10 @@ export default function Home() {
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8EAFFF]">
                 Find your next topic
               </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h2
+                id="courses-heading"
+                className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"
+              >
                 Explore courses
               </h2>
               <p className="mt-3 max-w-xl leading-7 text-slate-400">
@@ -342,19 +402,28 @@ export default function Home() {
               </span>
               <input
                 id="course-search"
+                type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
+                aria-label="Search courses, subjects, or universities"
                 placeholder="Search courses, subjects, or universities..."
                 className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
               />
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div
+            role="group"
+            aria-label="Course category filters"
+            className="mt-5 flex flex-wrap gap-2"
+          >
             {categories.map((tab) => (
               <button
                 key={tab}
+                type="button"
                 onClick={() => setActiveTab(tab)}
+                aria-label={`Filter courses by ${tab}`}
+                aria-pressed={activeTab === tab}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   activeTab === tab
                     ? "bg-[#4169E1] text-white shadow-lg shadow-blue-950/30"
@@ -373,7 +442,10 @@ export default function Home() {
                 className="rounded-2xl border border-white/[0.08] bg-[#10141D] p-6 transition hover:border-[#4169E1]/50 hover:shadow-lg hover:shadow-blue-950/20"
               >
                 <div className="flex items-start justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#4169E1]/20 bg-[#4169E1]/10 text-2xl text-[#8EAFFF]">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#4169E1]/20 bg-[#4169E1]/10 text-2xl text-[#8EAFFF]"
+                  >
                     {course.icon}
                   </span>
                   <span className="rounded-lg border border-white/[0.08] bg-[#151A25] px-3 py-1.5 text-xs font-semibold text-slate-300">
@@ -393,15 +465,19 @@ export default function Home() {
 
           {filteredCourses.length === 0 && (
             <div className="mt-8 rounded-2xl border border-dashed border-white/15 bg-[#10141D] p-10 text-center">
-              <p className="font-semibold">No matching courses yet</p>
+              <h3 className="font-semibold text-white">
+                No matching courses yet
+              </h3>
               <p className="mt-2 text-sm text-slate-400">
                 Try another search or choose a different category.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setSearch("");
                   setActiveTab("All");
                 }}
+                aria-label="Clear course search and category filters"
                 className="mt-4 font-semibold text-[#8EAFFF] hover:text-white"
               >
                 Clear filters
@@ -414,28 +490,36 @@ export default function Home() {
       {/* Call to action */}
       <section
         id="about"
+        aria-labelledby="cta-heading"
         className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24"
       >
         <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#4169E1]/20 bg-[#101522] px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
-          <div className="pointer-events-none absolute -right-16 -top-32 -z-10 h-80 w-80 rounded-full bg-[#4169E1]/20 blur-3xl" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-32 -z-10 h-80 w-80 rounded-full bg-[#4169E1]/20 blur-3xl"
+          />
           <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8EAFFF]">
                 Your learning journey starts here
               </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
+              <h2
+                id="cta-heading"
+                className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl"
+              >
                 Your goals. Your courses. Your StudyHub.
               </h2>
               <p className="mt-4 leading-7 text-slate-400">
-                We're building a more accessible way for students in
-                Ghana, Nigeria, and across Africa to learn and grow.
+                We're building a more accessible way for students in Ghana,
+                Nigeria, and across Africa to learn and grow.
               </p>
             </div>
             <a
               href="/courses"
+              aria-label="Start exploring StudyHub courses"
               className="w-fit rounded-xl bg-[#4169E1] px-6 py-3.5 font-semibold text-white transition hover:bg-[#3156CB]"
             >
-              Start exploring →
+              Start exploring <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -444,7 +528,11 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-white/[0.08] bg-[#07090D]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 text-sm text-slate-500 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <a href="#" className="text-lg font-extrabold text-[#F1F5F9]">
+          <a
+            href="#"
+            aria-label="StudyHub Homepage"
+            className="text-lg font-extrabold text-[#F1F5F9]"
+          >
             Study<span className="text-[#4169E1]">Hub</span>
           </a>
           <p>Built for students. Designed for discovery.</p>
