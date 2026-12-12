@@ -1,4 +1,3 @@
-
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 
@@ -279,15 +278,16 @@ INSTRUCTIONS
 
     for (const model of models) {
       try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: prompt,
-          config: {
+        const genModel = ai.getGenerativeModel({ model });
+        const result = await genModel.generateContent({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
             maxOutputTokens: 4000,
           },
         });
 
-        const generatedText = response.text?.trim();
+        const response = result.response;
+        const generatedText = response.text()?.trim();
 
         if (generatedText) {
           reply = generatedText;

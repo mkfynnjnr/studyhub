@@ -225,7 +225,7 @@ export default function CoursesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-red-500 text-[#F1F5F9]">
+    <main className="min-h-screen bg-[#090B10] text-[#F1F5F9]">
       <header className="border-b border-white/[0.08] bg-[#090B10]">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href="/" className="flex items-center gap-2.5">
@@ -319,7 +319,7 @@ export default function CoursesPage() {
                   aria-label="Select specific course"
                   onChange={(event) => setCourse(event.target.value)}
                   className="w-full rounded-xl border border-white/10 bg-[#151A25] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#4169E1] focus:ring-4 focus:ring-[#4169E1]/10 disabled:cursor-not-allowed disabled:opacity-40"
-                >
+                  >
                   <option value="">Choose a course</option>
                   {availableCourses.map((item) => (
                     <option key={item} value={item}>
