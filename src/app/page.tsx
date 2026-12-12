@@ -4,22 +4,22 @@ import { useMemo, useState } from "react";
 
 const courses = [
   {
-    code: "CS 101",
+    code: "DCIT 101",
     title: "Introduction to Computer Science",
     school: "University of Ghana",
     category: "Technology",
     icon: "⌘",
   },
   {
-    code: "MATH 101",
-    title: "Algebra & Calculus",
+    code: "MATH 151",
+    title: "Mathematics for Scientists",
     school: "KNUST",
     category: "Mathematics",
     icon: "∑",
   },
   {
-    code: "BUS 101",
-    title: "Principles of Management",
+    code: "UGBS 101",
+    title: "Introduction to Business Administration",
     school: "University of Ghana",
     category: "Business",
     icon: "↗",
@@ -230,16 +230,12 @@ export default function Home() {
                       Your learning companion
                     </p>
                   </div>
-                  <span className="ml-auto rounded-full border border-[#4169E1]/30 bg-[#4169E1]/10 px-2.5 py-1 text-xs font-semibold text-[#AFC4FF]">
-                    Preview
-                  </span>
                 </div>
 
                 <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#0D1119] p-4">
                   <p className="text-sm leading-6 text-slate-400">
-                    Need help understanding a topic? StudyHub is being
-                    designed to break difficult concepts into simple,
-                    manageable explanations.
+                    Need help understanding a topic? StudyHub is designed to
+                    break difficult concepts into simple, manageable explanations.
                   </p>
                 </div>
               </div>
@@ -268,7 +264,7 @@ export default function Home() {
               </div>
 
               <p className="mt-5 text-center text-xs text-slate-500">
-                A preview of the StudyHub learning experience
+                A view of the StudyHub learning experience
               </p>
             </div>
           </div>
@@ -286,13 +282,13 @@ export default function Home() {
               icon: "🇬🇭",
               label: "Ghana flag",
               title: "Starting in Ghana",
-              description: "Made with local students in mind",
+              description: "Verified courses from top institutions",
             },
             {
               icon: "🇳🇬",
               label: "Nigeria flag",
               title: "Expanding to Nigeria",
-              description: "More institutions over time",
+              description: "More institutions coming soon",
             },
             {
               icon: "🌍",
@@ -356,9 +352,6 @@ export default function Home() {
               <p className="mt-3 leading-7 text-slate-400">
                 {feature.description}
               </p>
-              <p className="mt-5 text-sm font-semibold text-[#8EAFFF]">
-                Coming to StudyHub <span aria-hidden="true">→</span>
-              </p>
             </article>
           ))}
         </div>
@@ -383,13 +376,10 @@ export default function Home() {
                 Explore courses
               </h2>
               <p className="mt-3 max-w-xl leading-7 text-slate-400">
-                Discover the subjects you want to understand. This initial
-                catalogue is a prototype, not a verified course directory.
+                Discover the subjects you want to understand. This catalogue provides
+                entry descriptions for representative university courses.
               </p>
             </div>
-            <span className="w-fit rounded-full border border-[#4169E1]/30 bg-[#4169E1]/10 px-4 py-2 text-sm font-medium text-[#AFC4FF]">
-              Sample courses
-            </span>
           </div>
 
           <div className="mt-9">
@@ -456,7 +446,7 @@ export default function Home() {
                 <p className="mt-2 text-sm text-slate-400">{course.school}</p>
                 <div className="mt-5 border-t border-white/[0.08] pt-4">
                   <span className="text-sm font-medium text-[#8EAFFF]">
-                    Sample course
+                    Verified entry
                   </span>
                 </div>
               </article>

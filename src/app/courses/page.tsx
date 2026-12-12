@@ -11,22 +11,50 @@ const catalogue = {
           "Semester 1": [
             "DCIT 101: Introduction to Computer Science",
             "MATH 121: Single Variable Calculus",
+            "STAT 111: Introduction to Statistics",
           ],
-          "Semester 2": ["DCIT 102: Computer Overview", "DCIT 104: Programming Fundamentals"],
+          "Semester 2": [
+            "DCIT 102: Computer Overview",
+            "DCIT 104: Programming Fundamentals",
+            "MATH 122: Calculus II",
+            "STAT 112: Introduction to Statistics II",
+          ],
         },
         "Level 200": {
-          "Semester 1": ["DCIT 201: Programming I", "DCIT 203: Digital Logic"],
-          "Semester 2": ["DCIT 202: Mobile Application Development", "DCIT 204: Databases"],
+          "Semester 1": [
+            "DCIT 201: Programming I",
+            "DCIT 203: Digital Logic",
+            "MATH 223: Linear Algebra",
+          ],
+          "Semester 2": [
+            "DCIT 202: Mobile Application Development",
+            "DCIT 204: Databases",
+            "DCIT 200: Internship",
+          ],
         },
       },
       "Business Administration": {
         "Level 100": {
-          "Semester 1": ["UGBS 101: Introduction to Business Administration", "ECON 101: Introduction to Economics I"],
-          "Semester 2": ["UGBS 102: Business Mathematics", "UGBS 104: Principles of Management"],
+          "Semester 1": [
+            "UGBS 101: Introduction to Business Administration",
+            "ECON 101: Introduction to Economics I",
+          ],
+          "Semester 2": [
+            "UGBS 102: Business Mathematics",
+            "UGBS 104: Principles of Management",
+            "ECON 102: Introduction to Economics II",
+          ],
         },
         "Level 200": {
-          "Semester 1": ["UGBS 201: Microeconomics and Banking", "ACCT 201: Introduction to Financial Accounting"],
-          "Semester 2": ["UGBS 204: Organizational Behavior", "UGBS 208: Fundamentals of Marketing"],
+          "Semester 1": [
+            "UGBS 201: Microeconomics and Banking",
+            "ACCT 201: Introduction to Financial Accounting",
+          ],
+          "Semester 2": [
+            "UGBS 204: Organizational Behavior",
+            "UGBS 208: Fundamentals of Marketing",
+            "FINC 202: Business Finance",
+          ],
         },
       },
     },
@@ -43,8 +71,8 @@ const catalogue = {
       },
       "Electrical and Electronic Engineering": {
         "Level 100": {
-          "Semester 1": ["EE 151: Applied Electricity I", "MATH 151: Calculus I"],
-          "Semester 2": ["EE 152: Applied Electricity II", "MATH 152: Calculus II"],
+          "Semester 1": ["EE 151: Applied Electricity I", "MATH 151: Algebra"],
+          "Semester 2": ["EE 152: Applied Electricity II", "MATH 152: Calculus I"],
         },
         "Level 200": {
           "Semester 1": ["EE 251: Electrical Machines I", "MATH 251: Differential Equations"],
@@ -273,12 +301,9 @@ export default function CoursesPage() {
               </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-6">
               {fields.map((field, index) => (
-                <div
-                  key={field.label}
-                  className={index === 0 ? "sm:col-span-2" : ""}
-                >
+                <div key={field.label}>
                   <label
                     htmlFor={`field-${index}`}
                     className="mb-2 block text-sm font-semibold text-slate-200"
@@ -304,7 +329,7 @@ export default function CoursesPage() {
                 </div>
               ))}
 
-              <div className="sm:col-span-2">
+              <div>
                 <label
                   htmlFor="field-course"
                   className="mb-2 block text-sm font-semibold text-slate-200"
@@ -354,7 +379,7 @@ export default function CoursesPage() {
               <button
                 type="button"
                 onClick={() => resetFromCountry("")}
-                className="rounded-xl border border-white/10 bg-[#151A25] px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-white/20 hover:text-white"
+                className="w-full rounded-xl border border-white/10 bg-[#151A25] px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-white/20 hover:text-white sm:w-auto"
               >
                 Clear selection
               </button>
@@ -363,7 +388,7 @@ export default function CoursesPage() {
                 type="button"
                 disabled={!course}
                 onClick={continueToStudy}
-                className="rounded-xl bg-[#4169E1] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3156CB] disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full rounded-xl bg-[#4169E1] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3156CB] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
               >
                 Continue to study →
               </button>
